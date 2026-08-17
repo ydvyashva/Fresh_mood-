@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Fresh Mood - Music Player</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Yatra+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-container"></div>
+    <div class="overlay"></div>
+
+    <main class="app-container">
+        <!-- Top Navigation -->
+        <nav class="top-nav">
+            <div class="time-display" id="clock">12:28 AM</div>
+            <div class="online-status">
+                <span class="dot"></span>
+                <span class="count" id="online-count">100 online</span>
+            </div>
+            <div class="action-buttons">
+                <button class="btn btn-outline" id="radio-btn"><i class="fas fa-arrow-left"></i> Radio</button>
+                <button class="btn btn-outline" id="playlists-btn">Playlists</button>
+                <button class="btn btn-outline" id="songs-btn">Songs</button>
+                <button class="btn btn-dark" id="yt-btn"><i class="fab fa-youtube yt-icon"></i> YT Music</button>
+            </div>
+        </nav>
+
+        <!-- Fixed Player (always visible) -->
+        <div class="player-container professional-player">
+            <div class="player-left">
+                <img src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&q=80&w=150&h=150" alt="Album Art" class="album-art" id="cover">
+                <div class="song-and-progress">
+                    <h4 class="song-title" id="title">Loading...</h4>
+                    <p class="artist-name" id="artist">Fresh Mood Radio</p>
+                    <div class="progress-row">
+                        <input type="range" min="0" max="100" value="0" step="0.1" class="custom-slider progress-slider" id="progress-slider">
+                        <div class="time-container">
+                            <span id="currTime">0:00</span>
+                            <span class="separator">/</span>
+                            <span id="durTime">0:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="player-right">
+                <button class="control-btn" id="prev"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg></button>
+                <button class="control-btn play-btn" id="play"><svg id="play-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg></button>
+                <button class="control-btn" id="next"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg></button>
+                <div class="volume-controls">
+                    <svg id="mute-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                    <input type="range" min="0" max="100" value="100" class="custom-slider volume-slider" id="volume">
+                </div>
+            </div>
+        </div>
+
+        <!-- HOME VIEW -->
+        <div id="home-view" class="view hero-section">
+            <!-- Center Content -->
+            <div class="center-content">
+                <h1 class="main-title hindi-font">Fresh<br>Mood</h1>
+                <p class="subtitle">FRESH MOOD • REFRESH YOUR VIBES</p>
+            </div>
+
+            <!-- Information Section (Scrollable) -->
+            <div class="info-section-wrapper">
+                <div class="info-section">
+                    <div class="info-logo-title">
+                        <div class="info-logo">FM</div>
+                        <div>
+                            <h2 class="hindi-font">Fresh Mood</h2>
+                            <p class="eng-title">FRESH MOOD</p>
+                        </div>
+                    </div>
+
+                    <p class="info-description">
+                        Fresh and cool vibes, playing round the clock. Let your mood be fresh and vibrant.
+                    </p>
+
+                    <div class="rotations-section">
+                        <h4 class="rotations-title">R O T A T I O N S</h4>
+                        <div class="rotations-grid">
+                            <ul>
+                                <li class="clickable-li" onclick="renderSongsList('classics'); switchView('songs-view');">90's &amp; 20's Song</li>
+                                <li class="clickable-li" onclick="renderSongsList('bhojpuri'); switchView('songs-view');">Bhojpuriya Mood</li>
+                                <li class="clickable-li" onclick="renderSongsList('party'); switchView('songs-view');">Party Songs</li>
+                                <li class="clickable-li" onclick="renderSongsList(); switchView('songs-view');">All songs</li>
+                            </ul>
+                            <ul>
+                                <li class="clickable-li" onclick="renderSongsList('romantic'); switchView('songs-view');">Bollywood Romantic Moments</li>
+                                <li class="clickable-li" onclick="renderSongsList('panjabi'); switchView('songs-view');">Panjabi Song</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="disclaimer-section">
+                        <p>Audio plays through YouTube's embedded player. Nothing is hosted on this site, and all rights stay with the labels, composers and performers. Song credits are put together from film soundtrack listings.</p>
+                        <p>If you hold rights to anything here and want it taken off, email <a href="mailto:yadavyashvardhan62@gmail.com">yadavyashvardhan62@gmail.com</a> and it comes down.</p>
+                        <p class="copyright">© 2026 FRESHMOOD.IN</p>
+                    </div>
+
+                    <footer class="footer" id="main-footer">
+                        <p>contact: yadavyashvardhan62@gmail.com</p>
+                    </footer>
+                </div>
+            </div>
+        </div>
+        <!-- End of Home View -->
+
+        <!-- SONGS VIEW -->
+        <div id="songs-view" class="view hidden">
+            <div class="view-header">
+                <p class="view-subtitle"><span id="total-songs-count">0</span> RECORDS</p>
+                <h1 class="view-title hindi-font">सारे गाने</h1>
+                <p class="view-section-title">ALL SONGS</p>
+                <p class="view-description" id="songs-description">records, in the order they were released. Every one of them turns up in at least one rotation.</p>
+                <button id="play-all-btn" class="btn btn-green" style="margin-top: 20px;"><i class="fas fa-play"></i> Play All</button>
+            </div>
+
+            <div class="songs-list-container" id="full-songs-list">
+                <!-- Songs injected by JS -->
+            </div>
+
+            <!-- Info section repeated at bottom of songs view -->
+            <div class="info-section-wrapper">
+                <div class="info-section">
+                    <div class="info-logo-title">
+                        <div class="info-logo">FM</div>
+                        <div>
+                            <h2 class="hindi-font">Fresh Mood</h2>
+                            <p class="eng-title">FRESH MOOD</p>
+                        </div>
+                    </div>
+                    <p class="info-description">Fresh and cool vibes, playing round the clock. Let your mood be fresh and vibrant.</p>
+                    <div class="disclaimer-section">
+                        <p>Audio plays through YouTube's embedded player. Nothing is hosted on this site, and all rights stay with the labels, composers and performers.</p>
+                        <p>If you hold rights to anything here and want it taken off, email <a href="mailto:yadavyashvardhan62@gmail.com">yadavyashvardhan62@gmail.com</a> and it comes down.</p>
+                        <p class="copyright">© 2026 FRESHMOOD.IN</p>
+                    </div>
+                    <footer class="footer view-footer">
+                        <p>contact: yadavyashvardhan62@gmail.com</p>
+                    </footer>
+                </div>
+            </div>
+        </div>
+
+        <!-- PLAYLISTS VIEW -->
+        <div id="playlists-view" class="view hidden">
+            <div class="view-header">
+                <p class="view-subtitle">R O T A T I O N</p>
+                <h1 class="view-title hindi-font">रोटेशन</h1>
+                <p class="view-section-title">PLAYLISTS</p>
+                <p class="view-description">The station runs four rotations and picks one by the hour in India. Open any of them to see the full sixty.</p>
+            </div>
+
+            <div class="playlists-grid" id="playlists-grid">
+                <!-- Playlists injected by JS -->
+            </div>
+
+            <!-- Info section repeated at bottom of playlists view -->
+            <div class="info-section-wrapper">
+                <div class="info-section">
+                    <div class="info-logo-title">
+                        <div class="info-logo">FM</div>
+                        <div>
+                            <h2 class="hindi-font">Fresh Mood</h2>
+                            <p class="eng-title">FRESH MOOD</p>
+                        </div>
+                    </div>
+                    <p class="info-description">Fresh and cool vibes, playing round the clock. Let your mood be fresh and vibrant.</p>
+                    <div class="disclaimer-section">
+                        <p>Audio plays through YouTube's embedded player. Nothing is hosted on this site, and all rights stay with the labels, composers and performers.</p>
+                        <p>If you hold rights to anything here and want it taken off, email <a href="mailto:yadavyashvardhan62@gmail.com">yadavyashvardhan62@gmail.com</a> and it comes down.</p>
+                        <p class="copyright">© 2026 FRESHMOOD.IN</p>
+                    </div>
+                    <footer class="footer view-footer">
+                        <p>contact: yadavyashvardhan62@gmail.com</p>
+                    </footer>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Hidden YouTube Player (must be within viewport for mobile playback) -->
+    <div id="yt-player" style="position:fixed;bottom:0;left:0;width:400px;height:300px;pointer-events:none;z-index:-5;"></div>
+
+    <!-- Hidden Audio Element -->
+    <audio id="audio" src=""></audio>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="script.js"></script>
+</body>
+</html>
